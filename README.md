@@ -29,9 +29,11 @@ See the [User's Guide](UsersGuide.md) for downloads, installation and settings.
 
 ## Statistics
 
-![Pascal](https://img.shields.io/badge/Language-Free%20Pascal-blue)<br>
-![IDE](https://img.shields.io/badge/IDE-Lazarus-purple)<br>
-![status](https://img.shields.io/badge/status-completed-brightgreen)<br>
+![Pascal](https://img.shields.io/badge/Language-Free%20Pascal-blue)
+![IDE](https://img.shields.io/badge/IDE-Lazarus-purple)
+<br>
+![status](https://img.shields.io/badge/status-completed-brightgreen)
+<br>
 ![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/RemusRigo/KBShortcuts-SS-Lazarus/total)
 
 
