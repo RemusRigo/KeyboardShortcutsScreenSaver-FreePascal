@@ -1,3 +1,9 @@
+{--------------------------------------------------------------------------------------------------
+   KBShortcutsSS: libData.pas
+      © 2026 Remus Rigo
+         v1.1.20261126
+--------------------------------------------------------------------------------------------------}
+
 unit libData;
 
 {$mode ObjFPC}{$H+}
@@ -73,8 +79,8 @@ const
       'Win+"," key'#13#10'Temporarily peek at the desktop',
       'Win+"-" key'#13#10'Zoom out using the magnifier',
       'Win+Ctrl+D'#13#10'Add a Virtual Desktop',
-      'Win+Ctrl+Left Arrow'#13#10'Next Virtual Desktop',
-      'Win+Ctrl+Right Arrow'#13#10'Previous Virtual Desktop',
+      'Win+Ctrl+Left Arrow'#13#10'Previous Virtual Desktop',
+      'Win+Ctrl+Right Arrow'#13#10'Next Virtual Desktop',
       'Win+Ctrl+F4'#13#10'Close Virtual Desktop',
       'Win+Shift+M'#13#10'Restore all windows',
       'Win+Shift+Down Arrow'#13#10'Restore the stretched window to the top and bottom of the screen',
@@ -84,7 +90,7 @@ const
       'Keyboard Shortcuts ScreenSaver v1.0'#13#10'©2025 Remus Rigo'
    );
 
-   dbExcel: array[0..113] of string = (
+   dbExcel: array[0..112] of string = (
       'Excel: Enter'#13#10'One cell down',
       'Excel: Home'#13#10'First cell in the row',
       'Excel: PageDown'#13#10'One screen Down',
@@ -110,7 +116,7 @@ const
       'Excel: Alt+F11'#13#10'Open Visual Basic editor',
       'Excel: Alt+Shift+F1'#13#10'Create a new worksheet',
       'Excel: Alt+Shift+F2'#13#10'Save the current worksheet',
-      'Excel: Ctrl+0'#13#10'Hide selected/currect column',
+      'Excel: Ctrl+0'#13#10'Hide selected/current column',
       'Excel: Ctrl+1'#13#10'Changes the format of the selected cells',
       'Excel: Ctrl+2'#13#10'Bolds all cells in the highlighted section',
       'Excel: Ctrl+3'#13#10'Puts italics all cells in the highlighted section',
@@ -119,7 +125,7 @@ const
       'Excel: Ctrl+6'#13#10'Shows/hide objects',
       'Excel: Ctrl+7'#13#10'Show/hide the toolbar',
       'Excel: Ctrl+8'#13#10'Toggles the outline symbols',
-      'Excel: Ctrl+9'#13#10'Hide selected/currect row',
+      'Excel: Ctrl+9'#13#10'Hide selected/current row',
       'Excel: Ctrl+B'#13#10'Bold highlighted selection/cells',
       'Excel: Ctrl+D'#13#10'Fill down (Fills the cell beneath with the contents of the selected cell)',
       'Excel: Ctrl+G'#13#10'GoTo dialog box',
@@ -163,10 +169,9 @@ const
       'Excel: Ctrl+Shift+6'#13#10'Applies exponential formatting',
       'Excel: Ctrl+Shift+7'#13#10'Places border around selected cells',
       'Excel: Ctrl+Shift+8'#13#10'Selects the current region around the active cell',
-      'Excel: Ctrl+Shift+9'#13#10'Applies comma formatting',
+      'Excel: Ctrl+Shift+9'#13#10'Unhide hidden rows within the selection',
       'Excel: Ctrl+Shift+"~"'#13#10'Switches between showing Excel formulas or their values in cells',
       'Excel: Ctrl+Shift+'''#13#10'Copies value from cell above',
-      'Excel: Ctrl+Shift+"'#13#10'Copies value from cell above',
       'Excel: Ctrl+Shift+";"'#13#10'Insert current time',
       'Excel: Ctrl+Shift+"="'#13#10'Inserts a new column or row',
       'Excel: Ctrl+Shift+"["'#13#10'Selects all cells directly or indirectly referenced by formulas in the highlighted section',
@@ -207,23 +212,23 @@ const
       'Word: F7'#13#10'Spellcheck and grammar check selected text or document',
       'Word: F12'#13#10'Save as dialog box',
       'Word: Ctrl+1'#13#10'Single-space lines',
-      'Word: Ctrl+2'#13#10'Single-space lines',
+      'Word: Ctrl+2'#13#10'Double-space lines',
       'Word: Ctrl+5'#13#10'1.5-line spacing',
       'Word: Ctrl+B'#13#10'Bold highlighted selection',
       'Word: Ctrl+D'#13#10'Open Font dialog',
-      'Word: Ctrl+E'#13#10'Toggle Aligh selected text or line to center on/off',
+      'Word: Ctrl+E'#13#10'Toggle Align selected text or line to center on/off',
       'Word: Ctrl+F'#13#10'Open Find box/Navigation',
       'Word: Ctrl+G'#13#10'Show GoTo dialog',
       'Word: Ctrl+H'#13#10'Open Find and Replace dialog',
       'Word: Ctrl+I'#13#10'Italic highlighted selection',
-      'Word: Ctrl+J'#13#10'Toggle Aligh selected text or line to justify on/off',
+      'Word: Ctrl+J'#13#10'Toggle Align selected text or line to justify on/off',
       'Word: Ctrl+K'#13#10'Insert hyperlink',
-      'Word: Ctrl+L'#13#10'Toggle Aligh selected text or line to left on/off',
+      'Word: Ctrl+L'#13#10'Toggle Align selected text or line to left on/off',
       'Word: Ctrl+M'#13#10'Indent the paragraph',
       'Word: Ctrl+N'#13#10'Opens new window with a blank document',
       'Word: Ctrl+O'#13#10'Show Open dialog box',
       'Word: Ctrl+P'#13#10'Show Print dialog box',
-      'Word: Ctrl+R'#13#10'Toggle Aligh selected text or line to right on/off',
+      'Word: Ctrl+R'#13#10'Toggle Align selected text or line to right on/off',
       'Word: Ctrl+S'#13#10'Save document',
       'Word: Ctrl+T'#13#10'Create a hanging indent',
       'Word: Ctrl+U'#13#10'Underline the selected text',

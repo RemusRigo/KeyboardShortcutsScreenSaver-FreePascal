@@ -6,6 +6,7 @@ object frmCfg: TfrmCfg
   Caption = 'KB Shortcuts Screensaver: Options'
   ClientHeight = 265
   ClientWidth = 522
+  LCLVersion = '4.8.0.0'
   OnCreate = FormCreate
   object btnOk: TButton
     Left = 432

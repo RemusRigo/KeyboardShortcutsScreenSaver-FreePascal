@@ -1,3 +1,9 @@
+{--------------------------------------------------------------------------------------------------
+   KBShortcutsSS: KBShortcutsSS.lpr
+      © 2026 Remus Rigo
+         v1.1.20261126
+--------------------------------------------------------------------------------------------------}
+
 program KBShortcuts;
 
 {$mode objfpc}{$H+}
@@ -29,18 +35,17 @@ begin
    //Application.Run;
 
    Application.Initialize;
+
+   // Windows starts a screensaver with no arguments when it wants the settings dialog
    if ParamCount > 0 then
+      prm:=Copy(LowerCase(Trim(ParamStr(1))), 1, 2)
+   else
+      prm:='/c';
+
    begin
-      prm:=LowerCase(Trim(ParamStr(1)));
-      prm:=Copy(prm, 1, 2);
       case prm of
          '/s':
-         begin
-            frmSS:=TfrmSS.Create(nil);
-            frmSS.Show;
-            Application.Run;
-            {Application.CreateForm(TfrmSS, frmSS);}
-         end;
+            Application.CreateForm(TfrmSS, frmSS);
 
          '/c':
          begin

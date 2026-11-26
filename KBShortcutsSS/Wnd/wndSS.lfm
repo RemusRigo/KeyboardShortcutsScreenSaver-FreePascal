@@ -147,11 +147,12 @@ object frmSS: TfrmSS
     018BE040010BE840010BE840010BFF40017FFF20027FFF10057FFF800AFFFFA4
     22FF
   }
-  Position = poScreenCenter
   ShowInTaskBar = stNever
-  WindowState = wsMaximized
+  LCLVersion = '4.8.0.0'
   OnCreate = FormCreate
+  OnDestroy = FormDestroy
   OnKeyDown = FormKeyDown
+  OnMouseDown = FormMouseDown
   OnMouseMove = FormMouseMove
   object lblMsg: TLabel
     Left = 8

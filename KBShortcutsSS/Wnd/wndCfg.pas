@@ -1,3 +1,9 @@
+{--------------------------------------------------------------------------------------------------
+   KBShortcutsSS: wndCfg.pas
+      © 2026 Remus Rigo
+         v1.1.20261126
+--------------------------------------------------------------------------------------------------}
+
 unit wndCfg;
 
 {$mode ObjFPC}{$H+}
@@ -34,7 +40,13 @@ implementation
 { TfrmCfg }
 
 procedure TfrmCfg.FormCreate(Sender: TObject);
+var
+   i: Integer;
 begin
+   {Defaults: all categories on (used when the registry key does not exist yet)}
+   for i:=0 to chkGrpCategory.Items.Count-1 do
+      chkGrpCategory.Checked[i]:=True;
+
    reg:=TRegistry.Create(KEY_READ);
    try
       reg.RootKey:=HKEY_CURRENT_USER;

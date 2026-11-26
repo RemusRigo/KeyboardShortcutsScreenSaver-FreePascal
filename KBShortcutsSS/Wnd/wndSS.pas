@@ -1,3 +1,9 @@
+{--------------------------------------------------------------------------------------------------
+   KBShortcutsSS: wndSS
+      © 2026 Remus Rigo
+         v1.1.20261126
+--------------------------------------------------------------------------------------------------}
+
 unit wndSS;
 
 {$mode ObjFPC}{$H+}
@@ -5,7 +11,7 @@ unit wndSS;
 interface
 
 uses
-   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Registry, Types,
+   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Registry, Types, Math,
    libData;
 
 type
@@ -17,7 +23,9 @@ type
       tmrMsg: TTimer;
       tmrMove: TTimer;
       procedure FormCreate(Sender: TObject);
+      procedure FormDestroy(Sender: TObject);
       procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+      procedure FormMouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
       procedure FormMouseMove(Sender: TObject; Shift: TShiftState; X, Y: Integer);
       procedure tmrMoveTimer(Sender: TObject);
       procedure tmrMsgTimer(Sender: TObject);
@@ -33,7 +41,6 @@ type
 
 var
    frmSS: TfrmSS;
-   VirtualRect: TRect;
 
 implementation
 
@@ -44,20 +51,19 @@ implementation
 procedure TfrmSS.FormCreate(Sender: TObject);
 var
    i: Integer;
+   VirtualRect: TRect;
 begin
-   if Screen.MonitorCount > 1 then   // multiple monitors
-   begin
-      VirtualRect:=Screen.Monitors[0].BoundsRect;
-      for i:=1 to Screen.MonitorCount-1 do
-         UnionRect(VirtualRect, VirtualRect, Screen.Monitors[i].BoundsRect);
+   {Cover every monitor: the form spans the union of all monitor rectangles}
+   VirtualRect:=Screen.Monitors[0].BoundsRect;
+   for i:=1 to Screen.MonitorCount-1 do
+      UnionRect(VirtualRect, VirtualRect, Screen.Monitors[i].BoundsRect);
+   BoundsRect:=VirtualRect;
 
-      {VirtualRect:=Screen.DesktopRect;
-      frmSS.BoundsRect:=VirtualRect;
-      frmSS.Top:=VirtualRect.Top;
-      frmSS.Left:=VirtualRect.Left;
-      frmSS.Width:=VirtualRect.Right-VirtualRect.Left;
-      frmSS.Height:=VirtualRect.Bottom-VirtualRect.Top;}
-   end;
+   Randomize;
+
+   {Mouse events over the label should also close the screensaver}
+   lblMsg.OnMouseMove:=@FormMouseMove;
+   lblMsg.OnMouseDown:=@FormMouseDown;
 
    LastX:=Mouse.CursorPos.X;   // Initial Cursor Position
    LastY:=Mouse.CursorPos.Y;
@@ -66,6 +72,12 @@ begin
    dy:=2;   // Direction Y
 
    lblMsg.Caption:=dbWindows[High(dbWindows)];
+
+   {Defaults: all categories on (used when the registry key does not exist yet)}
+   catWindows:=True;
+   catExcel:=True;
+   catWord:=True;
+   catBrowser:=True;
 
    {Read settings from registry}
    reg := TRegistry.Create(KEY_READ);
@@ -78,7 +90,7 @@ begin
          else
             catWindows:=True;
          if Reg.ValueExists('catExcel') then
-            catExcel:=Reg.ReadBool('catWindows')
+            catExcel:=Reg.ReadBool('catExcel')
          else
             catExcel:=True;
           if Reg.ValueExists('catWord') then
@@ -107,48 +119,68 @@ begin
       dbMsg.AddStrings(dbBrowser);
 end;
 
+procedure TfrmSS.FormDestroy(Sender: TObject);
+begin
+   tmrMsg.Enabled:=False;
+   tmrMove.Enabled:=False;
+   FreeAndNil(dbMsg);
+end;
+
 procedure TfrmSS.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
 begin
-   dbMsg.Free;
+   Application.Terminate;
+end;
+
+procedure TfrmSS.FormMouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
    Application.Terminate;
 end;
 
 procedure TfrmSS.FormMouseMove(Sender: TObject; Shift: TShiftState; X, Y: Integer);
 begin
    if (Abs(Mouse.CursorPos.X-LastX) > 5) or (Abs(Mouse.CursorPos.Y-LastY) > 5) then
-   begin
-      dbMsg.Free;
       Application.Terminate;
-   end;
 end;
 
 procedure TfrmSS.tmrMoveTimer(Sender: TObject);
+var
+   NewLeft, NewTop, MaxLeft, MaxTop: Integer;
 begin
-   lblMsg.Left:=lblMsg.Left+dx;
-   lblMsg.Top:=lblMsg.Top+dy;
+   NewLeft:=lblMsg.Left+dx;
+   NewTop:=lblMsg.Top+dy;
+   MaxLeft:=Max(0, ClientWidth-lblMsg.Width);
+   MaxTop:=Max(0, ClientHeight-lblMsg.Height);
 
-   // Bounce off the edges
-   if Screen.MonitorCount > 1 then   // multiple monitors
+   // Bounce off the edges; clamp so a wider/taller caption can't leave the label stuck outside
+   if NewLeft <= 0 then
    begin
-      if (lblMsg.Left < 0) or ((lblMsg.Left+lblMsg.Width) > (VirtualRect.Right-VirtualRect.Left)) then
-         dx:=-dx;
-      if (lblMsg.Top < 0) or ((lblMsg.Top+lblMsg.Height) > (VirtualRect.Bottom-VirtualRect.Top)) then
-         dy:=-dy;
+      NewLeft:=0;
+      dx:=Abs(dx);
    end
-   else
+   else if NewLeft >= MaxLeft then
    begin
-      if (lblMsg.Left < 0) or ((lblMsg.Left+lblMsg.Width) > ClientWidth) then
-         dx:=-dx;
-      if (lblMsg.Top < 0) or ((lblMsg.Top+lblMsg.Height) > ClientHeight) then
-         dy:=-dy;
+      NewLeft:=MaxLeft;
+      dx:=-Abs(dx);
    end;
+
+   if NewTop <= 0 then
+   begin
+      NewTop:=0;
+      dy:=Abs(dy);
+   end
+   else if NewTop >= MaxTop then
+   begin
+      NewTop:=MaxTop;
+      dy:=-Abs(dy);
+   end;
+
+   lblMsg.SetBounds(NewLeft, NewTop, lblMsg.Width, lblMsg.Height);
 end;
 
 procedure TfrmSS.tmrMsgTimer(Sender: TObject);
 begin
-   if (dbMsg.count>0) then
+   if Assigned(dbMsg) and (dbMsg.Count>0) then
    begin
-      Randomize;
       lblMsg.Caption:=dbMsg[Random(dbMsg.count)];
    end;
 end;

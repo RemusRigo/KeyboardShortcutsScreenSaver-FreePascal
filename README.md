@@ -29,16 +29,19 @@ See the [User's Guide](UsersGuide.md) for downloads, installation and settings.
 
 ## Statistics
 
-![Pascal](https://img.shields.io/badge/Language-Free%20Pascal-blue)
-![IDE](https://img.shields.io/badge/IDE-Lazarus-purple)
-<br>
-![status](https://img.shields.io/badge/status-completed-brightgreen) 
+![Pascal](https://img.shields.io/badge/Language-Free%20Pascal-blue)<br>
+![IDE](https://img.shields.io/badge/IDE-Lazarus-purple)<br>
+![status](https://img.shields.io/badge/status-completed-brightgreen)<br>
 ![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/RemusRigo/KBShortcuts-SS-Lazarus/total)
 
 
 
 ## Roadmap
 
+* 2026-11-26: Add: Multi-monitor support
+* 2026-11-26: Fix: some bad logic :)
+* 2026-11-26: Fix: check number of aruments
+* 2026-11-26: Fix: free dbMsg on FormDestroy
 * 2025-06-29: Add: Config.bat
 * 2025-06-29: Add: new app Icon (https://icon-icons.com/icon/Boo-ghost/109126)
 * 2025-06-29: Add: Clear Settings button > delete all saved Registry settings

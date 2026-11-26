@@ -1,1 +1,0 @@
-start KBShortcuts.scr /c
