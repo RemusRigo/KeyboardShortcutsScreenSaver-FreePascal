@@ -15,6 +15,7 @@ uses
 
 const
    dbWindows: array[0..72] of string = (
+      'Keyboard Shortcuts ScreenSaver v1.1.20261126'#13#10'©2025-2026 Remus Rigo',
       'PrtScn'#13#10'Print Screen'#13#10'Capture screen using Snipping Tool',
       'Del'#13#10'Delete item',
       'F1'#13#10'Help',
@@ -86,8 +87,7 @@ const
       'Win+Shift+Down Arrow'#13#10'Restore the stretched window to the top and bottom of the screen',
       'Win+Shift+Left Arrow'#13#10'Move window to monitor to the left',
       'Win+Shift+Right Arrow'#13#10'Move window to monitor to the right',
-      'Win+Shift+Up Arrow'#13#10'Stretch window to the top and bottom of the screen',
-      'Keyboard Shortcuts ScreenSaver v1.0'#13#10'©2025 Remus Rigo'
+      'Win+Shift+Up Arrow'#13#10'Stretch window to the top and bottom of the screen'
    );
 
    dbExcel: array[0..112] of string = (

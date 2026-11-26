@@ -6,7 +6,7 @@ if not exist "%LAZBUILD%" set LAZBUILD=lazbuild
 
 if not exist .\bin mkdir .\bin
 
-"%LAZBUILD%" --build-all ".\KBShortcutsSS\KBShortcuts.lpi"
+"%LAZBUILD%" --build-all --build-mode=Release ".\KBShortcutsSS\KBShortcuts.lpi"
 if errorlevel 1 (
    echo.
    echo *** Build FAILED ***

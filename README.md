@@ -3,31 +3,28 @@ KeyBoard Shortcuts ScreenSaver: a screensaver that shows keyboard shortcuts and 
 
 
 
-## Author
+## 👤 Author
 
 * [@remusrigo](https://github.com/RemusRigo)
 * [@remusrigo](https://sourceforge.net/u/remusrigo/profile)
 
 
 
-## Features
+## ✨ Features
 
 * Shows a random keyboard shortcut and its description every 3 seconds, moving on the screen
 * Categories: Windows, Excel, Word, Browser (choose them in Settings)
 * Multi-Monitor support (covers all monitors)
-* Settings saved in the registry
-* `Install.bat` / `Config.bat` helpers, and a `.reg` file to restore the `.scr` file association
-* Native Windows app (Lazarus / Free Pascal): no runtime needed
 
 
 
-## User's Guide
+## ⚙️ User's Guide
 
-See the [User's Guide](UsersGuide.md) for downloads, installation and settings.
+See the [User's Guide](Users%20Guide.md) for downloads, installation and settings.
 
 
 
-## Statistics
+## 🛠️ Statistics
 
 ![Pascal](https://img.shields.io/badge/Language-Free%20Pascal-blue)
 ![IDE](https://img.shields.io/badge/IDE-Lazarus-purple)
@@ -38,8 +35,9 @@ See the [User's Guide](UsersGuide.md) for downloads, installation and settings.
 
 
 
-## Roadmap
+## 🗺️ Roadmap
 
+* 2026-11-26: Fix: remove DWARF3 debug info
 * 2026-11-26: Add: Multi-monitor support
 * 2026-11-26: Fix: some bad logic :)
 * 2026-11-26: Fix: check number of aruments
