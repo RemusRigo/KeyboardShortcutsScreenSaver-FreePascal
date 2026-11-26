@@ -37,7 +37,7 @@ See the [User's Guide](Users%20Guide.md) for downloads, installation and setting
 
 ## 🗺️ Roadmap
 
-* 2026-11-26: Fix: remove DWARF3 debug info
+* 2026-11-26: Fix: build Release (remove DWARF3 debug info)
 * 2026-11-26: Add: Multi-monitor support
 * 2026-11-26: Fix: some bad logic :)
 * 2026-11-26: Fix: check number of aruments
