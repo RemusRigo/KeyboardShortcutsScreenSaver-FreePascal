@@ -50,7 +50,7 @@ begin
    reg:=TRegistry.Create(KEY_READ);
    try
       reg.RootKey:=HKEY_CURRENT_USER;
-      if reg.OpenKeyReadOnly('\Software\Remus RIGO\SS\KB Shortcuts') then
+      if reg.OpenKeyReadOnly('\Software\Remus RIGO\KB Shortcuts-FreePascal') then
       begin
          if Reg.ValueExists('catWindows') then
             chkGrpCategory.Checked[0]:=Reg.ReadBool('catWindows')
